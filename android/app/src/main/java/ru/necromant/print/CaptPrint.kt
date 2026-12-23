@@ -35,8 +35,8 @@ object CaptPrint {
     }
 
     /** Printable window of the LBP-810 at 600 dpi, in dots. */
-    private const val W = 4736
-    private const val H = 6778
+    private const val W = 4864
+    private const val H = 7016
     private const val BAND = 256
 
     /**
