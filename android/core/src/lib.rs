@@ -5,7 +5,8 @@
 //! writes it to the print server. Kept in Rust so both the Windows program and
 //! the phone use one implementation instead of two drifting copies.
 
-mod capt;
+mod qpdl;
+use qpdl as capt;
 mod detect;
 
 use jni::objects::{JByteArray, JClass, JObject, JString};
