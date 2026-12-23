@@ -15,13 +15,6 @@ import android.os.Build
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-/**
- * Печать по кабелю OTG: принтер подключён прямо к телефону.
- *
- * Протокол тот же, что у капсулы, но транспорт — два bulk-канала устройства
- * (данные наружу, ответы принтера внутрь). Через роутер канал односторонний,
- * а по кабелю принтер отвечает, поэтому здесь работает непрерывная печать.
- */
 object UsbPrint {
 
     class Session(
@@ -49,19 +42,16 @@ object UsbPrint {
         }
     }
 
-    /** Принтер, который сейчас подключён кабелем, если он есть. */
     fun attached(context: Context): UsbDevice? {
         val manager = context.getSystemService(Context.USB_SERVICE) as UsbManager
         return manager.deviceList.values.firstOrNull { isPrinter(it) }
     }
 
-    /** Разрешён ли уже доступ к устройству (диалог показывается один раз). */
     fun hasPermission(context: Context, device: UsbDevice): Boolean {
         val manager = context.getSystemService(Context.USB_SERVICE) as UsbManager
         return manager.hasPermission(device)
     }
 
-    /** Как назвать устройство человеку. */
     fun describe(context: Context, device: UsbDevice): String {
         val name = device.productName?.takeIf { it.isNotBlank() } ?: context.getString(R.string.usb_printer)
         val vendor = device.manufacturerName?.takeIf { it.isNotBlank() }
@@ -73,24 +63,14 @@ object UsbPrint {
             device.getInterface(it).interfaceClass == UsbConstants.USB_CLASS_PRINTER
         }
 
-    /**
-     * Открыть устройство, при необходимости спросив разрешение. Вызывать не из
-     * главного потока: диалог разрешения ждём здесь же. Второй элемент пары —
-     * причина отказа, чтобы приложение сказало её человеку.
-     */
     fun open(context: Context, device: UsbDevice): Pair<Session?, String> {
         val manager = context.getSystemService(Context.USB_SERVICE) as UsbManager
         var target = device
-        // Android occasionally reports the grant only after a second ask (the
-        // dialog is shown, the answer is dropped). Asking again is harmless and
-        // saves the person a second press of the same button.
         var granted = manager.hasPermission(target)
         var round = 0
         while (!granted && round < 2) {
             round++
             if (!askPermission(context, manager, target)) {
-                // Re-resolve and try once more: the answer may have come for a
-                // stale device object.
                 target = manager.deviceList.values
                     .firstOrNull { it.deviceId == device.deviceId } ?: target
                 granted = manager.hasPermission(target)
@@ -105,9 +85,11 @@ object UsbPrint {
         }
         val connection = manager.openDevice(target)
             ?: return null to context.getString(R.string.usb_busy)
-        val iface = (0 until target.interfaceCount)
+        val printerIfaces = (0 until target.interfaceCount)
             .map { target.getInterface(it) }
-            .firstOrNull { it.interfaceClass == UsbConstants.USB_CLASS_PRINTER }
+            .filter { it.interfaceClass == UsbConstants.USB_CLASS_PRINTER }
+        val iface = printerIfaces.firstOrNull { it.interfaceProtocol == 2 }
+            ?: printerIfaces.firstOrNull()
             ?: target.getInterface(0)
         if (!connection.claimInterface(iface, true)) {
             connection.close()
