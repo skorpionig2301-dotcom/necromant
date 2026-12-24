@@ -186,7 +186,7 @@ class MainActivity : Activity() {
         // keeps the enabled services in a secure setting; the banner that asks
         // to switch the service on is the only thing that depends on this, so a
         // simple string test is enough.
-        return if (android.os.Build.VERSION.SDK_INT >= 24) {
+        return if (android.os.Build.VERSION.SDK_INT >= 33) {
             manager.isPrintServiceEnabled(id)
         } else {
             val enabled = android.provider.Settings.Secure.getString(
