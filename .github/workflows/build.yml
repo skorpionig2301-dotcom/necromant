@@ -24,6 +24,11 @@ jobs:
         with:
           packages: "platforms;android-34 build-tools;34.0.0 ndk;26.3.11579264"
 
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: Install Rust & Android targets
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -43,15 +48,9 @@ jobs:
             -o ../app/src/main/jniLibs \
             build --release
 
-      - name: Build Debug APK (no private release keystore required)
+      - name: Build Debug APK
         working-directory: android
-        run: |
-          chmod +x gradlew || true
-          if [ -f ./gradlew ]; then
-            ./gradlew assembleDebug --no-daemon
-          else
-            gradle assembleDebug --no-daemon
-          fi
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
