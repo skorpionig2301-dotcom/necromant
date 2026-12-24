@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Necromant</string>
     <string name="vendor">Necromant</string>
-    <string name="service_description">Печать на Canon LBP-810 через компьютер с «Некромантом»</string>
+    <string name="service_description">Печать на Samsung Xpress M2026 (QPDL v3 / SPL)</string>
 
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
@@ -137,7 +137,7 @@
     <string name="scan_processing">Обрабатываю…</string>
     <string name="scan_print">Напечатать</string>
     <string name="port_9100">9100 — это порт принтера, а не компьютера. Для компьютера оставьте 6310.</string>
-    <string name="author_line">by ermiyaev</string>
+    <string name="author_line">by Igor</string>
     <string name="router_section">Роутер с принтером</string>
     <string name="router_hint">Например: 192.168.1.2</string>
     <string name="router_check">Проверить принтер</string>
@@ -156,7 +156,7 @@
     <string name="help_open">Подробнее о настройке →</string>
     <string name="help_title">Как это работает</string>
     <string name="help_about_title">Об авторе</string>
-    <string name="help_about_text">«Некромант» делает Евгений Ермияев (ermiyaev). Программа бесплатная, без рекламы и сбора данных. Исходники открыты; для коммерческого использования нужно разрешение автора. Замечания, идеи и вопросы — пишите напрямую.</string>
+    <string name="help_about_text">Сборка под Samsung Xpress M2026 (QPDL v3 / SPL) — by Igor. Основано на открытом проекте ermiyaev/necromant. Бесплатно, без рекламы и сбора данных.</string>
     <string name="help_about_telegram">Telegram: @stmatrixx</string>
     <string name="help_about_github">GitHub: github.com/ermiyaev/necromant</string>
     <string name="help_about_mail">Почта: eugene.ermiyaev@gmail.com</string>
@@ -185,11 +185,11 @@
     <string name="help_router_title">Подойдёт ли роутер</string>
     <string name="help_router_1">• Есть USB-A порт, куда вставляется принтер.</string>
     <string name="help_router_2">• Есть принт-сервер: RAW / JetDirect, порт 9100.</string>
-    <string name="help_router_3">• Умеет передавать данные в обе стороны: принтер отвечает по CAPT, без ответов он не печатает.</string>
+    <string name="help_router_3">• Передаёт поток QPDL v3 (SPL) через RAW-порт 9100.</string>
     <string name="help_router_4">В OpenWrt это p910nd с ключом -b, в Keenetic — встроенный сервер печати.</string>
 
     <string name="help_setup_title">Настройка роутера</string>
-    <string name="help_setup_note">Сначала подключите принтер кабелем в USB-порт роутера и включите его. Затем включите двунаправленный (двусторонний) режим — CAPT без обратного канала не печатает.</string>
+    <string name="help_setup_note">Сначала подключите Samsung Xpress M2026 кабелем в USB-порт роутера и включите его. Затем включите принт-сервер (RAW, порт 9100).</string>
     <string name="help_setup_keenetic">Keenetic (Zyxel)</string>
     <string name="help_setup_keenetic_steps">Принтер в USB роутера → Управление → Приложения → «Диски и принтеры» (в других версиях — «USB-диски и принтеры» или «Принтер»). Если раздела нет: проверьте, что принтер подключён к USB, и установите компонент «Сервер печати» в Управление → Общие настройки → Изменить набор компонентов. Внутри выберите принтер, включите сервер печати, порт обычно 9100.</string>
     <string name="help_setup_asus">ASUS, стоковая прошивка</string>
@@ -214,7 +214,7 @@
     <string name="check_no_link">Нет связи с роутером: проверьте адрес и Wi-Fi.</string>
     <string name="check_running">Проверяю…</string>
     <string name="test_page">Пробная страница</string>
-    <string name="printer_model">Canon LBP-810 · 600 dpi</string>
+    <string name="printer_model">Samsung Xpress M2026 · 600 dpi</string>
     <string name="last_print">Последняя печать</string>
     <string name="pick_file_hint_long">PDF · DOCX · XLSX · фото</string>
 
@@ -259,12 +259,12 @@
     <string name="insert_otg">Вставьте принтер в телефон через OTG-переходник</string>
     <string name="author_close">Закрыть</string>
     <string name="author_mail_item">Почта: %1$s</string>
-    <string name="author_message">Евгений Ермияев (ermiyaev)\n\nTelegram: @stmatrixx\nGitHub: github.com/ermiyaev/necromant\nПочта: %1$s\n\nПрограмма бесплатная, без рекламы и сбора данных. Замечания и идеи — пишите.</string>
+    <string name="author_message">Samsung Xpress M2026 Edition\nby Igor\n\nПротокол: QPDL v3 (SPL)\nБаза: github.com/ermiyaev/necromant</string>
 
     <string name="diag_core">Ядро печати: %1$s</string>
     <string name="diag_ready">Готово: %1$s</string>
     <string name="diag_untested">Тот же протокол, не проверено: %1$s</string>
-    <string name="diag_hiscoa">Нужен Hi-SCoA: %1$s</string>
+    <string name="diag_hiscoa">Другой протокол: %1$s</string>
     <string name="diag_core_failed">Ядро печати не загрузилось: %1$s</string>
     <string name="usb_not_connected">Кабель не подключён. Вставьте принтер в телефон через OTG-переходник — печать пойдёт по кабелю, около 11 секунд на лист.</string>
     <string name="usb_found_allowed">Найден: %1$s. Доступ разрешён, печать пойдёт по кабелю.</string>
